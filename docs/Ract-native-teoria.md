@@ -22,8 +22,7 @@ o biometría, necesitas un Development Build — un binario compilado
 específicamente para tu proyecto con tus módulos nativos.
 
 ## Sistemas de diseño
-He elegido Gluestack UI sobre React Native Paper porque GymCatalog Mobile
-tiene una identidad visual propia definida en Figma. Gluestack permite
-personalización total de componentes, similar a Tailwind CSS, mientras
-que React Native Paper impone el estilo Material Design de Google.
-
+Inicialmente se consideró Gluestack UI pero se descartó por problemas de
+compatibilidad con dependencias en web. Se optó por construir los
+componentes desde cero usando los tokens de constants/theme.ts, lo que
+además permite mayor control sobre la identidad visual de GymCatalog.
