@@ -46,3 +46,43 @@ ejecución. Usan la sintaxis 'propiedad' in objeto para verificar
 si un objeto tiene una propiedad específica. Si isCompleted existe
 en el objeto, es un RoutineItem. Si isCustom existe, es un
 CustomExercise.
+
+## Gestión de estado con Zustand
+
+### useState
+Para estado local de un componente que no necesita compartirse.
+Ejemplo: si el formulario está abierto o cerrado.
+
+### Context API
+Para estado compartido entre componentes. El problema es que
+provoca re-renders en todos los componentes suscritos aunque
+solo cambie una parte del estado.
+
+### Zustand
+Estándar moderno para estado global. No necesita providers,
+no provoca re-renders innecesarios gracias a los selectores
+y tiene middleware de persistencia incluido.
+Se ha usado en GymCatalog Mobile para tres stores separados:
+exerciseStore, routineStore y customExerciseStore.
+
+## Formularios y validación con Zod
+
+Zod permite definir schemas de validación y generar automáticamente
+los tipos TypeScript con z.infer. El método safeParse devuelve un
+objeto con success y los errores detallados por campo si falla,
+lo que permite mostrar mensajes específicos bajo cada input.
+
+KeyboardAvoidingView con behavior='padding' en iOS y behavior='height'
+en Android evita que el teclado tape los campos del formulario.
+
+## Persistencia con AsyncStorage
+
+AsyncStorage es el sistema de almacenamiento local de React Native.
+Guarda datos como strings en formato clave-valor. El middleware
+persist de Zustand gestiona automáticamente la serialización y
+deserialización de los stores.
+
+La rehidratación ocurre al arrancar la app — Zustand lee los datos
+de AsyncStorage y los carga en el store antes del primer render.
+Para mostrar un indicador de carga durante este proceso se puede
+usar el método onRehydrateStorage del middleware persist.
