@@ -5,6 +5,7 @@ import { useTheme } from '../../constants/useTheme'
 import { useRoutineStore } from '../../store/routineStore'
 import RoutineCard from '../../components/items/RoutineCard'
 import type { RoutineItem } from '../../types'
+import AnimatedCard from '../../components/AnimatedCard'
 
 export default function RutinaScreen() {
   const { colors, spacing, borderRadius } = useTheme()
@@ -17,7 +18,7 @@ export default function RutinaScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       {/* Header */}
       <View style={{
-        backgroundColor: colors.white,
+        backgroundColor: colors.secondary,
         paddingHorizontal: spacing.lg,
         paddingVertical: spacing.lg,
         marginBottom: spacing.md,
@@ -25,7 +26,7 @@ export default function RutinaScreen() {
         <Text style={{
           fontSize: 28,
           fontWeight: '700',
-          color: colors.primary,
+          color: colors.white,
         }}>
           Rutina de hoy ✅
         </Text>
@@ -74,8 +75,10 @@ export default function RutinaScreen() {
       {/* Lista */}
       <FlashList
         data={items}
-        renderItem={({ item }: { item: RoutineItem }) => (
-          <RoutineCard item={item} />
+        renderItem={({ item, index }: { item: RoutineItem, index: number }) => (
+          <AnimatedCard index={index}>
+            <RoutineCard item={item} />
+          </AnimatedCard>
         )}
         
         keyExtractor={(item) => item.id}

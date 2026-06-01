@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useTheme } from '../../constants/useTheme'
 import { useRoutineStore } from '../../store/routineStore'
 import type { Exercise } from '../../types'
+import * as Haptics from 'expo-haptics'
 
 interface ExerciseCardProps {
   exercise: Exercise
@@ -89,7 +90,10 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
 
       {/* Botón añadir */}
       <TouchableOpacity
-        onPress={() => addToRoutine(exercise)}
+        onPress={() => {
+          addToRoutine(exercise)
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            }}
         style={{
           width: 36,
           height: 36,

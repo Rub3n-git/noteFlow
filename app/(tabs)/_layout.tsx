@@ -10,7 +10,7 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colors.white,
+          backgroundColor: colors.secondary,
           borderTopWidth: 0,
           elevation: 8,
           shadowColor: colors.textPrimary,
@@ -19,8 +19,8 @@ export default function TabsLayout() {
           height: 83,
           paddingBottom: 16,
         },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarActiveTintColor: colors.white,
+        tabBarInactiveTintColor: colors.white + '80',
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '500',

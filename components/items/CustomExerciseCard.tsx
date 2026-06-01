@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useTheme } from '../../constants/useTheme'
 import { useCustomExerciseStore } from '../../store/customExerciseStore'
 import type { CustomExercise } from '../../types'
+import * as Haptics from 'expo-haptics'
 
 interface CustomExerciseCardProps {
   exercise: CustomExercise
@@ -92,7 +93,10 @@ export default function CustomExerciseCard({ exercise }: CustomExerciseCardProps
         </View>
 
         {/* Botón eliminar */}
-        <TouchableOpacity onPress={() => deleteCustomExercise(exercise.id)}>
+        <TouchableOpacity onPress={() => {
+          deleteCustomExercise(exercise.id)
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
+          }>
           <Ionicons name="trash-outline" size={22} color={colors.textSecondary} />
         </TouchableOpacity>
       </View>

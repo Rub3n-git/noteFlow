@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useTheme } from '../../constants/useTheme'
 import { useRoutineStore } from '../../store/routineStore'
 import type { RoutineItem } from '../../types'
+import * as Haptics from 'expo-haptics'
 
 interface RoutineCardProps {
   item: RoutineItem
@@ -27,7 +28,14 @@ export default function RoutineCard({ item }: RoutineCardProps) {
 
       {/* Checkbox */}
       <TouchableOpacity
-        onPress={() => toggleCompleted(item.id)}
+        onPress={() => {
+          toggleCompleted(item.id)
+        if (!item.isCompleted) {
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        } else {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+        }
+        }}
         style={{
           width: 28,
           height: 28,

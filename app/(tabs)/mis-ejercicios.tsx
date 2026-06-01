@@ -6,6 +6,7 @@ import { useTheme } from '../../constants/useTheme'
 import { useCustomExerciseStore } from '../../store/customExerciseStore'
 import CustomExerciseCard from '../../components/items/CustomExerciseCard'
 import type { CustomExercise } from '../../types'
+import AnimatedCard from '../../components/AnimatedCard'
 
 export default function MisEjerciciosScreen() {
   const { colors, spacing, borderRadius } = useTheme()
@@ -15,7 +16,7 @@ export default function MisEjerciciosScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       {/* Header */}
       <View style={{
-        backgroundColor: colors.white,
+        backgroundColor: colors.secondary,
         paddingHorizontal: spacing.lg,
         paddingVertical: spacing.lg,
         marginBottom: spacing.md,
@@ -26,7 +27,7 @@ export default function MisEjerciciosScreen() {
         <Text style={{
           fontSize: 28,
           fontWeight: '700',
-          color: colors.primary,
+          color: colors.white,
         }}>
           Mis Ejercicios ⭐
         </Text>
@@ -49,8 +50,10 @@ export default function MisEjerciciosScreen() {
       {/* Lista */}
       <FlashList
         data={customExercises}
-        renderItem={({ item }: { item: CustomExercise }) => (
-          <CustomExerciseCard exercise={item} />
+        renderItem={({ item, index }: { item: CustomExercise, index: number }) => (
+          <AnimatedCard index={index}>
+            <CustomExerciseCard exercise={item} />
+          </AnimatedCard>
         )}
         
         keyExtractor={(item) => item.id}
